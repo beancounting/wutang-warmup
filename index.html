@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wu-Tang Warm-Up · Brisbane 25.03.2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017; --gold-bright: #FFD045; --black: #080808;
+    --dark: #101010; --mid: #1a1a1a; --border: #222;
+    --cream: #EDE8D8; --dim: #555; --yt: #FF0000;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--cream); font-family: 'Barlow Condensed', sans-serif; min-height: 100vh; cursor: crosshair; }
+  body::after { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px); pointer-events: none; z-index: 999; }
+  header { position: relative; padding: 60px 48px 48px; border-bottom: 1px solid var(--border); overflow: hidden; }
+  .header-bg-text { position: absolute; top: -20px; left: -10px; font-family: 'Bebas Neue', sans-serif; font-size: min(28vw, 260px); color: rgba(212,160,23,0.05); line-height: 1; pointer-events: none; user-select: none; white-space: nowrap; }
+  .tag { display: inline-block; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--black); background: var(--gold); padding: 4px 10px; margin-bottom: 20px; }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 10vw, 120px); line-height: 0.88; color: var(--cream); margin-bottom: 6px; }
+  h1 em { color: var(--gold); font-style: normal; }
+  .subtitle { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--dim); letter-spacing: 0.15em; margin-top: 18px; }
+  .subtitle span { color: var(--cream); }
+  .intro-bar { display: flex; align-items: center; gap: 32px; padding: 20px 48px; border-bottom: 1px solid var(--border); background: var(--dark); }
+  .intro-bar p { font-size: 14px; color: var(--dim); letter-spacing: 0.04em; line-height: 1.5; }
+  .intro-bar strong { color: var(--cream); font-weight: 600; }
+  .stat { flex-shrink: 0; text-align: center; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--gold); line-height: 1; }
+  .stat-label { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--dim); letter-spacing: 0.2em; text-transform: uppercase; }
+  .divider { width: 1px; height: 40px; background: var(--border); flex-shrink: 0; }
+</style>
+</head>
+<style>
+  .tracklist { padding: 0 48px 80px; }
+  .section-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); padding: 32px 0 16px; border-bottom: 1px solid var(--border); }
+  .track { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 0 24px; border-bottom: 1px solid var(--border); opacity: 0; transform: translateX(-16px); animation: slideIn 0.4s forwards; transition: background 0.15s; }
+  .track:hover { background: var(--mid); }
+  .track:hover .track-num { color: var(--gold); }
+  @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+  .track:nth-child(1) { animation-delay:0.05s; } .track:nth-child(2) { animation-delay:0.10s; }
+  .track:nth-child(3) { animation-delay:0.15s; } .track:nth-child(4) { animation-delay:0.20s; }
+  .track:nth-child(5) { animation-delay:0.25s; } .track:nth-child(6) { animation-delay:0.30s; }
+  .track:nth-child(7) { animation-delay:0.35s; } .track:nth-child(8) { animation-delay:0.40s; }
+  .track:nth-child(9) { animation-delay:0.45s; } .track:nth-child(10) { animation-delay:0.50s; }
+  .track-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--border); text-align: right; padding: 20px 0; transition: color 0.15s; line-height: 1; }
+  .track-info { padding: 20px 0; }
+  .track-title { font-size: 20px; font-weight: 700; letter-spacing: 0.03em; color: var(--cream); text-transform: uppercase; }
+  .track-artist { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--dim); letter-spacing: 0.12em; margin-top: 3px; }
+  .track-actions { display: flex; gap: 8px; padding: 20px 0; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; padding: 8px 14px; border: 1px solid; transition: all 0.15s; white-space: nowrap; }
+  .btn-yt { color: var(--yt); border-color: rgba(255,0,0,0.3); background: rgba(255,0,0,0.05); }
+  .btn-yt:hover { background: var(--yt); color: white; border-color: var(--yt); }
+  .track.finale { background: linear-gradient(90deg, rgba(212,160,23,0.08) 0%, transparent 60%); border-bottom: 1px solid var(--gold-bright); border-top: 1px solid rgba(212,160,23,0.3); }
+  .track.finale .track-num { color: var(--gold); }
+  .track.finale .track-title { color: var(--gold-bright); }
+  .track.finale .track-artist { color: var(--gold); }
+  .finale-badge { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--black); background: var(--gold); padding: 2px 7px; margin-left: 10px; vertical-align: middle; text-transform: uppercase; }
+  footer { padding: 32px 48px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--dark); }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--gold); letter-spacing: 0.05em; }
+  .footer-note { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--dim); letter-spacing: 0.1em; text-align: right; }
+  @media (max-width: 600px) {
+    header, .intro-bar, .tracklist, footer { padding-left: 20px; padding-right: 20px; }
+    .intro-bar { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .track { grid-template-columns: 36px 1fr; }
+    .track-actions { display: none; }
+    h1 { font-size: 64px; }
+  }
+</style>
+<body>
+<header>
+  <div class="header-bg-text">WU</div>
+  <div class="tag">Pre-Show Warm-Up · 25 March 2026</div>
+  <h1>BRING<br>THE <em>RUCKUS</em></h1>
+  <p class="subtitle"><span>Brisbane Entertainment Centre</span> &nbsp;·&nbsp; Doors <span>6:00 PM</span> &nbsp;·&nbsp; Wu-Tang on stage <span>8:30 PM</span></p>
+</header>
+<div class="intro-bar">
+  <div class="stat"><div class="stat-num">10</div><div class="stat-label">Tracks</div></div>
+  <div class="divider"></div>
+  <div class="stat"><div class="stat-num">~30</div><div class="stat-label">Minutes</div></div>
+  <div class="divider"></div>
+  <p><strong>Classic 90s East Coast rap</strong> — sequenced to build from smooth to savage, landing on Wu-Tang right as you hit the car park.</p>
+</div>
+<div class="tracklist">
+  <div class="section-label">// Setlist</div>
+  <div class="track">
+    <div class="track-num">01</div>
+    <div class="track-info"><div class="track-title">Juicy</div><div class="track-artist">The Notorious B.I.G.</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Notorious+BIG+Juicy" target="_blank">▶ YouTube</a></div>
+  </div>
+  <div class="track">
+    <div class="track-num">02</div>
+    <div class="track-info"><div class="track-title">N.Y. State of Mind</div><div class="track-artist">Nas</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Nas+NY+State+of+Mind" target="_blank">▶ YouTube</a></div>
+  </div>
+  <div class="track">
+    <div class="track-num">03</div>
+    <div class="track-info"><div class="track-title">Mass Appeal</div><div class="track-artist">Gang Starr</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Gang+Starr+Mass+Appeal" target="_blank">▶ YouTube</a></div>
+  </div>
+  <div class="track">
+    <div class="track-num">04</div>
+    <div class="track-info"><div class="track-title">Electric Relaxation</div><div class="track-artist">A Tribe Called Quest</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=A+Tribe+Called+Quest+Electric+Relaxation" target="_blank">▶ YouTube</a></div>
+  </div>
+  <div class="track">
+    <div class="track-num">05</div>
+    <div class="track-info"><div class="track-title">Shook Ones Pt. II</div><div class="track-artist">Mobb Deep</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Mobb+Deep+Shook+Ones+Part+II" target="_blank">▶ YouTube</a></div>
+  </div>
+  <div class="track">
+    <div class="track-num">06</div>
+    <div class="track-info"><div class="track-title">Survival of the Fittest</div><div class="track-artist">Mobb Deep</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Mobb+Deep+Survival+of+the+Fittest" target="_blank">▶ YouTube</a></div>
+  </div>
+  <div class="track">
+    <div class="track-num">07</div>
+    <div class="track-info"><div class="track-title">Mind Playing Tricks on Me</div><div class="track-artist">Geto Boys</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Geto+Boys+Mind+Playing+Tricks+on+Me" target="_blank">▶ YouTube</a></div>
+  </div>
+  <div class="track">
+    <div class="track-num">08</div>
+    <div class="track-info"><div class="track-title">Big Poppa</div><div class="track-artist">The Notorious B.I.G.</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Notorious+BIG+Big+Poppa" target="_blank">▶ YouTube</a></div>
+  </div>
+  <div class="track">
+    <div class="track-num">09</div>
+    <div class="track-info"><div class="track-title">One Love</div><div class="track-artist">Nas</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Nas+One+Love" target="_blank">▶ YouTube</a></div>
+  </div>
+  <div class="track finale">
+    <div class="track-num">10</div>
+    <div class="track-info"><div class="track-title">Triumph <span class="finale-badge">Closer</span></div><div class="track-artist">Wu-Tang Clan</div></div>
+    <div class="track-actions"><a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Wu-Tang+Clan+Triumph" target="_blank">▶ YouTube</a></div>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">WU-TANG FOREVER</div>
+  <div class="footer-note">The Final Chamber · Brisbane 2026<br>beancounting.github.io</div>
+</footer>
+</body>
+</html>
